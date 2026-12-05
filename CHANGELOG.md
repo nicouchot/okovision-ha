@@ -1,5 +1,16 @@
 # Changelog OkoVision HA
 
+## [0.5.31] – 2026-12-05
+### Corrigé
+- Les statistiques `okovision:*` (tableau Énergie) n'étaient plus alimentées sur les
+  versions récentes de Home Assistant : les métadonnées ne précisaient pas
+  `unit_class`, désormais exigé. Concerne l'envoi quotidien et `import_history`
+- L'échec de l'envoi quotidien n'était visible qu'au niveau debug : il est
+  désormais journalisé en avertissement
+### À faire après mise à jour
+- Redémarrer Home Assistant. Pour les jours manquants, lancer le service
+  `okovision.import_history`
+
 ## [0.5.30] – 2026-12-05
 ### Ajouté
 - Écran « Reconfigurer » : modification de l'URL de `ha_api.php` (et au besoin du token)

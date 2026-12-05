@@ -29,6 +29,28 @@ from .const import DOMAIN
 _LOGGER = logging.getLogger(__name__)
 
 # ── Compatibilité HA recorder API ─────────────────────────────────────────────
+
+# Classe de convertisseur HA par unité ; None pour les unités sans conversion
+# (EUR, cycles, DJU, EUR/kg…).
+_UNIT_CLASSES: dict[str, str] = {
+    "kWh": "energy",
+    "kg":  "mass",
+    "°C":  "temperature",
+    "%":   "unitless",
+}
+
+
+def _unit_class_kwargs(unit: str | None) -> dict[str, str | None]:
+    """Champ `unit_class` des métadonnées, si la version de HA le connaît.
+
+    Exigé par les versions récentes de HA : sans lui, l'ajout de statistiques
+    lève « Statistics metadata must specify unit_class ».
+    """
+    if "unit_class" not in getattr(StatisticMetaData, "__annotations__", {}):
+        return {}
+    return {"unit_class": _UNIT_CLASSES.get(unit)}
+
+
 try:
     from homeassistant.components.recorder.statistics import (
         StatisticData,
@@ -49,6 +71,7 @@ try:
             unit_of_measurement=unit,
             mean_type=StatisticMeanType.ARITHMETIC if has_mean else StatisticMeanType.NONE,
             has_sum=has_sum,
+            **_unit_class_kwargs(unit),
         )
 
 except ImportError:
@@ -196,7 +219,7 @@ async def async_push_daily_stats(
             async_add_external_statistics(hass, metadata, [stat])
 
         except Exception as err:  # noqa: BLE001
-            _LOGGER.debug("OkoVision push_daily_stats '%s': %s", entity_key, err)
+            _LOGGER.warning("OkoVision push_daily_stats '%s' en échec : %s", entity_key, err)
 
 
 # ── Service import_history ─────────────────────────────────────────────────────

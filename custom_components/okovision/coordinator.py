@@ -208,7 +208,7 @@ class OkovisionDailyCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             from .services import async_push_daily_stats  # import local pour éviter le cycle
             await async_push_daily_stats(self.hass, result)
         except Exception as push_err:  # noqa: BLE001
-            _LOGGER.debug("OkoVision daily: push stats externes ignoré (%s)", push_err)
+            _LOGGER.warning("OkoVision daily: push des stats externes en échec (%s)", push_err)
 
         return result
 

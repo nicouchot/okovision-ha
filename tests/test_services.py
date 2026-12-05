@@ -319,3 +319,32 @@ class TestPushDailyStats:
     def test_sans_date_rien_pousse(self, monkeypatch):
         pushed = self._run(monkeypatch, {"cumul_kg": 7076.94})
         assert pushed == {}
+
+
+# ── Métadonnées : champ unit_class ────────────────────────────────────────────
+
+class TestUnitClass:
+    """`unit_class` est fourni dès que la version de HA le connaît."""
+
+    def _metadata(self, monkeypatch, unit, annotations):
+        from custom_components.okovision import services
+
+        fake = type("StatisticMetaData", (dict,), {"__annotations__": annotations})
+        monkeypatch.setattr(services, "StatisticMetaData", fake)
+        return services._make_metadata(
+            statistic_id=f"{DOMAIN}:x", source=DOMAIN, name="x",
+            unit=unit, has_mean=False, has_sum=True,
+        )
+
+    @pytest.mark.parametrize("unit, expected", [
+        ("kWh", "energy"), ("kg", "mass"), ("°C", "temperature"),
+        ("%", "unitless"), ("EUR", None), (None, None),
+    ])
+    def test_unit_class_selon_unite(self, monkeypatch, unit, expected):
+        meta = self._metadata(monkeypatch, unit, {"unit_class": str})
+        assert "unit_class" in meta
+        assert meta["unit_class"] == expected
+
+    def test_ancienne_version_sans_unit_class(self, monkeypatch):
+        meta = self._metadata(monkeypatch, "kWh", {})
+        assert "unit_class" not in meta
