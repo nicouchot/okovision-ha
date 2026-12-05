@@ -1,6 +1,11 @@
 # Changelog OkoVision HA
 
-## [Non publié]
+## [0.5.30] – 2026-12-05
+### Ajouté
+- Écran « Reconfigurer » : modification de l'URL de `ha_api.php` (et au besoin du token)
+  sans supprimer l'intégration. Entités, historique et token sont conservés
+  (token laissé vide = inchangé), la connexion est testée avant enregistrement
+- Version minimale de Home Assistant portée à 2024.11.0 (`hacs.json`)
 ### Corrigé
 - CI release : les mots entre accents graves du CHANGELOG disparaissaient des notes
   de release (ex. notes de 0.5.29 : « Statistique externe  (pellets cumulés, kg) »).

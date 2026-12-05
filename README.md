@@ -31,6 +31,12 @@ Se connecte à `ha_api.php` via polling REST local.
 
 ---
 
+### Changer l'adresse de l'API
+
+Paramètres → Appareils et services → OkoVision → menu ⋮ → **Reconfigurer** (Home Assistant 2024.11 ou plus récent).
+Saisissez la nouvelle URL de `ha_api.php` ; laissez le token vide pour conserver l'actuel.
+Les entités et l'historique sont conservés.
+
 ## Entités exposées
 
 ### 🟢 Capteurs live – Silo & Cendrier

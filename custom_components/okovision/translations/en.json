@@ -9,6 +9,14 @@
           "token": "Authentication token (12 characters)",
           "scan_interval": "Update interval (seconds)"
         }
+      },
+      "reconfigure": {
+        "title": "Reconfigure OkoVision",
+        "description": "Change the ha_api.php URL. Entities and history are kept.",
+        "data": {
+          "base_url": "API URL (ha_api.php)",
+          "token": "New token (leave empty to keep the current one)"
+        }
       }
     },
     "error": {
@@ -17,7 +25,8 @@
       "unknown": "Unexpected error while connecting."
     },
     "abort": {
-      "already_configured": "This OkoVision instance is already configured."
+      "already_configured": "This OkoVision instance is already configured.",
+      "reconfigure_successful": "Configuration updated."
     }
   }
 }
